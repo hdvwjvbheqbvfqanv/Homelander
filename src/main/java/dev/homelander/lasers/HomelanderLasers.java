@@ -32,7 +32,7 @@ public class HomelanderLasers implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        PayloadTypeRegistry.playC2S().register(ToggleLaserPayload.TYPE, ToggleLaserPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(ToggleLaserPayload.TYPE, ToggleLaserPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(ToggleLaserPayload.TYPE, (payload, context) -> {
             ServerPlayer player = context.player();
             context.server().execute(() -> {
@@ -55,7 +55,7 @@ public class HomelanderLasers implements ModInitializer {
     }
 
     private static void fire(ServerPlayer player, long tick) {
-        ServerLevel level = player.serverLevel();
+       ServerLevel level = player.level();
         Vec3 look = player.getLookAngle().normalize();
         Vec3 eye = player.getEyePosition();
         Vec3 right = new Vec3(-look.z, 0, look.x).normalize();
