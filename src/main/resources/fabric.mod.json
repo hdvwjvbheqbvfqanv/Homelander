@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "homelander_lasers",
+  "version": "${version}",
+  "name": "Homelander Laser Eyes",
+  "description": "Dual red laser eyes with block damage, fire and entity damage.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.homelander.lasers.HomelanderLasers"],
+    "client": ["dev.homelander.lasers.HomelanderLasersClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": "26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
