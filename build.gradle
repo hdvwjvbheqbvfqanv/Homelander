@@ -6,17 +6,6 @@ version = project.mod_version
 group = project.maven_group
 base { archivesName = project.archives_base_name }
 repositories {}
-
-loom {
-    splitEnvironmentSourceSets()
-    mods {
-        "homelander_lasers" {
-            sourceSet sourceSets.main
-            sourceSet sourceSets.client
-        }
-    }
-}
-
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
