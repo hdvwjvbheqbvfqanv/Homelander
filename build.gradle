@@ -5,6 +5,17 @@ plugins {
 version = project.mod_version
 group = project.maven_group
 base { archivesName = project.archives_base_name }
+
+// Include both common and client-only classes in the mod JAR.
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        "homelander_lasers" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
 repositories {}
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
